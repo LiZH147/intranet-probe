@@ -1,0 +1,34 @@
+[Unit]
+Description=Qingxun Intranet Probe Hub
+Documentation=file:/opt/qingxun-probe/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=qingxun
+Group=qingxun
+WorkingDirectory=/opt/qingxun-probe
+EnvironmentFile=/etc/qingxun-probe/hub.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/qingxun-probe/probe.py serve
+Restart=on-failure
+RestartSec=3
+StateDirectory=qingxun-probe
+StateDirectoryMode=0750
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

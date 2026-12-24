@@ -1,0 +1,119 @@
+{
+  "description": "校园网入口与机房内网地址映射；campus_port 按 SSH 端口理解，可按实际服务修改。",
+  "defaults": {
+    "ssh_user": "root",
+    "ssh_key": "~/.ssh/qingxun_probe_ed25519",
+    "interval": 60,
+    "connect_timeout": 5
+  },
+  "nodes": [
+    {
+      "id": "dcn1",
+      "name": "dcn1",
+      "group": "校园直连",
+      "campus_host": "192.0.2.11",
+      "campus_port": 22,
+      "intranet": "198.51.100.11/24",
+      "ssh_user": "probe"
+    },
+    {
+      "id": "dcn2",
+      "name": "dcn2",
+      "group": "校园直连",
+      "campus_host": "192.0.2.12",
+      "campus_port": 22,
+      "intranet": "198.51.100.12/24",
+      "ssh_user": "probe"
+    },
+    {
+      "id": "dcn3",
+      "name": "dcn3",
+      "group": "校园直连",
+      "campus_host": "192.0.2.13",
+      "campus_port": 22,
+      "intranet": "198.51.100.13/24",
+      "ssh_user": "probe"
+    },
+    {
+      "id": "dcn5",
+      "name": "dcn5",
+      "group": "端口映射",
+      "campus_host": "192.0.2.20",
+      "campus_port": 10105,
+      "intranet": "198.51.100.21/24",
+      "ssh_user": "probe"
+    },
+    {
+      "id": "dcn6",
+      "name": "dcn6",
+      "group": "端口映射",
+      "campus_host": "192.0.2.20",
+      "campus_port": 10106,
+      "intranet": "198.51.100.22/24",
+      "ssh_user": "probe"
+    },
+    {
+      "id": "dcn7",
+      "name": "dcn7",
+      "group": "端口映射",
+      "campus_host": "192.0.2.20",
+      "campus_port": 10107,
+      "intranet": "198.51.100.23/24",
+      "ssh_user": "probe"
+    },
+    {
+      "id": "dcn8",
+      "name": "dcn8",
+      "group": "端口映射",
+      "campus_host": "192.0.2.20",
+      "campus_port": 10108,
+      "intranet": "198.51.100.24/24",
+      "ssh_user": "probe"
+    },
+    {
+      "id": "dcn9",
+      "name": "dcn9",
+      "group": "端口映射",
+      "campus_host": "192.0.2.20",
+      "campus_port": 10109,
+      "intranet": "198.51.100.25/24",
+      "ssh_user": "probe"
+    },
+    {
+      "id": "dcn10",
+      "name": "dcn10",
+      "group": "端口映射",
+      "campus_host": "192.0.2.20",
+      "campus_port": 10110,
+      "intranet": "198.51.100.26/24",
+      "ssh_user": "probe"
+    },
+    {
+      "id": "dcn11",
+      "name": "dcn11",
+      "group": "端口映射",
+      "campus_host": "192.0.2.20",
+      "campus_port": 10111,
+      "intranet": "198.51.100.27/24",
+      "ssh_user": "probe"
+    },
+    {
+      "id": "dcn12",
+      "name": "dcn12",
+      "group": "端口映射",
+      "campus_host": "192.0.2.20",
+      "campus_port": 10112,
+      "intranet": "198.51.100.28/24",
+      "ssh_user": "probe"
+    },
+    {
+      "id": "serv00",
+      "name": "serv00",
+      "group": "外部服务器",
+      "campus_host": "node.example.com",
+      "campus_port": 22,
+      "intranet": "node.example.com",
+      "ssh_user": "probe"
+    }
+  ]
+}

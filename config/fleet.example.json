@@ -1,0 +1,20 @@
+{
+  "description": "校园网入口与机房内网地址映射；campus_port 按 SSH 端口理解，可按实际服务修改。",
+  "defaults": {
+    "ssh_user": "root",
+    "ssh_key": "~/.ssh/qingxun_probe_ed25519",
+    "interval": 60,
+    "connect_timeout": 5
+  },
+  "nodes": [
+    {
+      "id": "dcn1",
+      "name": "dcn1",
+      "group": "校园直连",
+      "campus_host": "",
+      "campus_port": 22,
+      "intranet": "",
+      "ssh_user": "probe"
+    }
+  ]
+}

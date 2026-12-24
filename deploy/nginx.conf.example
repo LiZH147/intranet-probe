@@ -1,0 +1,19 @@
+# 可选：用 Nginx 提供 HTTPS，再把 hub 的 PROBE_HOST 改为 127.0.0.1
+# 这样 Basic Auth 与探针令牌不会以明文经过网络。
+server {
+    listen 443 ssl http2;
+    server_name probe.example.internal;
+
+    ssl_certificate     /etc/nginx/tls/probe.crt;
+    ssl_certificate_key /etc/nginx/tls/probe.key;
+
+    location / {
+        proxy_pass http://127.0.0.1:8787;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_read_timeout 30s;
+    }
+}

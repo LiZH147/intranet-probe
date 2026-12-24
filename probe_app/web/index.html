@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10231e">
+  <meta name="description" content="轻巡 Intranet Probe：面向校园网端口映射与机房内网的轻量服务器资源监控面板。">
+  <title>轻巡 · 内网资源探针</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <a class="brand" href="#/overview" aria-label="轻巡监控总览">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="13.5" stroke="currentColor" stroke-width="2.2" opacity=".34"/>
+            <path d="M20 6.5a13.5 13.5 0 0 1 13.1 16.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M7.4 23.2A13.5 13.5 0 0 0 24 33.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".62"/>
+            <circle cx="20" cy="20" r="4.4" fill="currentColor"/>
+            <circle cx="29.8" cy="12.2" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">轻巡</span>
+          <span class="brand-sub">INTRANET PROBE</span>
+        </span>
+      </a>
+
+      <p class="nav-section-label">工作台</p>
+      <nav class="nav" aria-label="监控页面">
+        <a class="nav-item" href="#/overview" data-nav="overview">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span class="nav-label">总览</span>
+        </a>
+        <a class="nav-item" href="#/nodes" data-nav="nodes">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="18" height="6" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/><path d="M11 7h6M11 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="nav-label">节点</span>
+          <span class="nav-count" id="nav-node-count" aria-label="节点数量">–</span>
+        </a>
+        <a class="nav-item" href="#/mapping" data-nav="mapping">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="6" r="2.3" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="18" r="2.3" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="6" r="2.3" stroke="currentColor" stroke-width="1.8"/><path d="M7.3 6h9.4M5 8.3V12a3 3 0 0 0 3 3h6.2a3 3 0 0 1 3 3v-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="nav-label">接入映射</span>
+        </a>
+        <a class="nav-item" href="#/alerts" data-nav="alerts">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 6.5-2.5 8h17c0-1.5-2.5-2-2.5-8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.6 20a2.6 2.6 0 0 0 4.8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="nav-label">告警</span>
+          <span class="nav-badge" id="nav-alert-count" aria-label="活跃告警数量">–</span>
+        </a>
+        <a class="nav-item" href="#/settings" data-nav="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="8" cy="18" r="2" fill="currentColor"/></svg>
+          <span class="nav-label">设置</span>
+        </a>
+      </nav>
+
+      <div class="side-foot">
+        <div class="side-card">
+          <div class="side-card-top"><span>中心端</span><span class="side-live"><i></i>运行中</span></div>
+          <div class="side-card-value" id="sidebar-mode">连接中…</div>
+          <div class="side-card-meta" id="sidebar-meta">轻巡 v0.1.0 · 等待数据</div>
+        </div>
+        <div class="side-copy">
+          <span>QINGXUN PROBE</span>
+          <span>为内网主机而生</span>
+        </div>
+      </div>
+    </aside>
+    <button class="scrim" id="scrim" type="button" aria-label="关闭导航" tabindex="-1"></button>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menu-btn" type="button" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </button>
+          <div class="crumbs"><span class="crumb-root">监控中心</span><span class="crumb-sep">/</span><strong id="crumb-current">总览</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <span class="user-chip" id="user-chip" hidden></span>
+          <div class="sync-state" id="sync-state" title="面板每分钟静默拉取一次新数据">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="sync-label">正在连接</span>
+            <span class="sync-time" id="sync-time"></span>
+          </div>
+          <button class="refresh-btn" id="refresh-btn" type="button" aria-label="立即刷新" title="立即刷新">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M20 5v6h-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="view-root" id="app" tabindex="-1">
+        <div class="initial-loader" aria-label="正在加载">
+          <div class="skeleton sk-banner"></div>
+          <div class="skeleton-grid">
+            <div class="skeleton sk-card"></div><div class="skeleton sk-card"></div><div class="skeleton sk-card"></div><div class="skeleton sk-card"></div>
+          </div>
+          <div class="skeleton sk-panel"></div>
+        </div>
+        <noscript><div class="empty-state"><strong>需要启用 JavaScript</strong><p>面板是纯静态前端，请允许 JavaScript 后刷新页面。</p></div></noscript>
+      </div>
+      <footer class="page-footer">
+        <span>轻巡 · Intranet Probe</span>
+        <span class="footer-sep">·</span>
+        <span>每分钟自动更新</span>
+        <span class="footer-sep">·</span>
+        <span>轻量 · 稳定 · 清晰</span>
+      </footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
